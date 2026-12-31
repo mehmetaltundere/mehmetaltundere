@@ -1,13 +1,21 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="city/dark.svg">
-  <img alt="A skyline of Istanbul in which every lit window is one of my GitHub contributions from the past year" src="city/light.svg" width="100%">
+  <img alt="Istanbul at the water's edge. Every lit window is one of my GitHub contributions from the past year, and drones write Yiğit and Merhaba in the sky" src="city/light.svg" width="100%">
 </picture>
 
 # Yiğit Mehmet Altundere
 
 I'm a third-year Computer Engineering student at Trakya University. I build backends, and the cloud is where I'm heading next.
 
-The city above is my GitHub activity. Each week is a plot of land, each contribution lights one window, and quiet weeks get trees and sleeping houses. [A small script](city/build.mjs) redraws it every night.
+This is Istanbul, built from my last year on GitHub:
+
+- **Windows:** one for every contribution. Each week is a plot of land, and quiet weeks get trees and sleeping houses.
+- **Fireworks:** they go up over my three busiest days, but only in dark mode and never in the rain.
+- **The cat:** it sleeps on my busiest week.
+- **Moon and weather:** the real ones over Istanbul, checked twice a day.
+- **The sky writers:** drones in dark mode, seagulls in light mode. Switch your theme and see.
+
+It's one [dependency-free script](city/build.mjs) and an SVG.
 
 ## In a hurry?
 
@@ -15,6 +23,7 @@ The city above is my GitHub activity. Each week is a plot of land, each contribu
 |---|---|---|
 | **Sellora** 🔒 | Order, stock and profit panel for marketplace sellers | Flutter, Firebase, Node.js |
 | **Periplus** 🔒 | Backend of a map-based app, team of two | Node.js, PostgreSQL/PostGIS, Supabase, Docker |
+| **Aliaskela** 🔒 | A floating island and dock for Windows 11 (working title) | Rust, Direct2D |
 | **Atölye** 🔒 | A crew of AI coding agents that plans, codes and reviews | Node.js, GitHub Actions |
 | **[Adrian](https://github.com/mehmetaltundere/adrian_rpg)** | Text-based strategy RPG, team of three | Flutter, Dart |
 | **[Coursework](https://github.com/mehmetaltundere/coursework)** | A shell, a subscriber tracker and a movie tracker | C, Python |
@@ -23,7 +32,7 @@ The city above is my GitHub activity. Each week is a plot of land, each contribu
 
 ## Got two minutes? Walk through the city.
 
-It's past midnight. The ferry drops you at the quay and leaves without a word. Five places still have their lights on.
+It's past midnight. The ferry drops you at the quay and leaves without a word. Six places still have their lights on.
 
 <details>
 <summary>🏢 <b>The tower where the elevators never stop</b></summary>
@@ -60,6 +69,33 @@ A surveyor hands you a bag of raw OpenStreetMap data. *"It's all in there. Findi
 
 This is **Periplus**. I own the backend: PostGIS turns map data into streets, row-level security keeps everyone's data their own, and Docker Compose packs it up for a server. The name is Greek for a voyage around the coast, which is why there's a ferry.
 
+</details>
+
+<details>
+<summary>🏝️ <b>A small island that wasn't on yesterday's map</b></summary>
+<br>
+
+You row out to the lighthouse. The island is no bigger than a pill, but when you step on it, it stretches: a clock, a song, a calendar.
+
+The keeper is weighing something on a tiny scale. *"What's that?"*
+
+<details>
+<summary>"It looks light enough."</summary>
+<br>
+
+*"Looks?"* The keeper points at the door. You row back.
+
+</details>
+
+<details>
+<summary>"How much does it weigh?"</summary>
+<br>
+
+The keeper smiles and opens a thick notebook. Every step has a number next to it: memory, processor time, dropped frames.
+
+This is **Aliaskela**, my newest project: an island and a dock for Windows 11, written in Rust with no browser engine inside. House rule: nobody says *"lightweight"* until it's been measured.
+
+</details>
 </details>
 
 <details>

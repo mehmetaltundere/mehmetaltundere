@@ -2,7 +2,7 @@ name: Redraw the city
 
 on:
   schedule:
-    - cron: '17 21 * * *' # a little after midnight in Istanbul
+    - cron: '17 3,15 * * *' # morning and evening in Istanbul
   workflow_dispatch:
 
 permissions:
