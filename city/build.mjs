@@ -1,7 +1,7 @@
 // Draws Istanbul from my last year on GitHub, under tonight's real moon and weather.
 //   one week = one plot of land, one contribution = one lit window
 //   the three busiest days launch the fireworks (not in the rain), the busiest week gets the cat
-//   at night drones write in the sky, by day the seagulls do it
+//   the sky says hello in handwriting that draws itself, one language at a time
 // No dependencies. Usage: GITHUB_TOKEN=... node city/build.mjs <login>
 import { writeFile } from 'node:fs/promises';
 
@@ -59,41 +59,72 @@ const THEMES = {
     text: '#1d2b4a', sub: '#33466e', boat: '#fffaf0', hull: '#22304f', trim: '#d98a1f', cloud: '#ffffff', ink: '#1d2b4a', ports: '#42537a', rock: '#5b6b86', tower: '#fff7ea' },
 };
 
-/* ---------- the show in the sky ---------- */
-const FONT = {
-  A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', E: '11111100001000011110100001000011111',
-  G: '01110100011000010111100011000101110', H: '10001100011000111111100011000110001', I: '01110001000010000100001000010001110',
-  M: '10001110111010110101100011000110001', R: '11110100011000111110101001001010001', T: '11111001000010000100001000010000100',
-  Y: '10001100010101000100001000010000100', L: '10000100001000010000100001000011111', S: '01111100001000001110000010000111110',
-  0: '01110100011001110101110011000101110', 1: '00100011000010000100001000010001110', 2: '01110100010000100010001000100011111',
-  3: '11110000010000101110000010000111110', 4: '00010001100101010010111110001000010', 5: '11111100001111000001000011000101110',
-  6: '01110100001000011110100011000101110', 7: '11111000010001000100010000100001000', 8: '01110100011000101110100011000101110',
-  9: '01110100011000101111000010000101110', ' ': '0'.repeat(35),
+/* ---------- the handwriting in the sky ---------- */
+// A small one-line script, drawn for this page. Each letter starts where the last one ended:
+// [width, joined stroke, strokes added afterwards (dots, bars)]. Baseline is y=0, up is negative.
+const PEN = {
+  Y: [32, 'M0-38C2-45 7-44 8-36C9-26 8-18 14-18C21-18 26-32 28-42C25-22 22 8 15 17C10 23 4 19 7 13C11 6 24 2 32 0'],
+  a: [28, 'C6-2 12-18 19-19C10-23 3-12 4-5C5 3 14 1 18-8C19-12 20-16 20-19C19-12 17 0 21 1C24 1 26 0 28 0'],
+  b: [27, 'C9-4 18-28 16-42C15-49 8-47 7-36C6-24 3-4 8 0C13 4 21 0 21-10C21-16 18-19 16-17C15-13 21-13 27-15'],
+  c: [22, 'C4-3 8-18 14-19C18-20 18-16 17-15C15-22 4-18 4-7C4 2 12 2 16 1C19 0 21 0 22 0'],
+  e: [22, 'C8-1 17-9 16-16C15-22 6-21 5-11C4-2 10 1 14 1C18 1 20 0 22 0'],
+  'ğ': [26, 'C6-2 12-18 19-19C10-23 3-12 4-5C5 3 14 1 18-8C19-12 20-16 20-19C18-5 17 12 12 18C8 23 1 20 4 14C7 8 18 3 26 0', ['M9-32C11-26 19-26 21-33']],
+  h: [30, 'C9-4 18-28 16-42C15-49 8-47 7-36C6-24 5.5-10 5 1C6-8 11-20 17-20C22-20 21-12 20-6C19.5-1 21 1 24 1C27 1 29 0 30 0'],
+  i: [17, 'C4-5 7-14 9-19C7-10 5 1 10 1C13 1 15 0 17 0', ['M11-29l.6-.6']],
+  j: [14, 'C4-5 8-14 10-19C8-5 6 12 2 18C-2 23-8 20-5 14C-2 8 6 3 14 0', ['M12-29l.6-.6']],
+  l: [21, 'C10-4 19-28 17-42C16-49 9-47 8-36C7-20 5 1 14 1C17 1 19 0 21 0'],
+  m: [40, 'C3-6 5-18 8-19C11-20 9-8 7 1C8-8 13-20 18-20C22-20 19-8 18 1C19-8 24-20 29-20C33-20 31-10 30-5C29.5-1 31 1 34 1C37 1 39 0 40 0'],
+  n: [29, 'C3-6 5-18 8-19C11-20 9-8 7 1C8-8 13-20 18-20C22-20 20-10 19-5C18.5-1 20 1 23 1C26 1 28 0 29 0'],
+  o: [25, 'C4-3 8-18 15-19C6-21 3-10 4-5C5 3 15 3 18-6C20-14 17-20 13-19C12-14 19-14 25-16'],
+  r: [24, 'C4-5 7-16 8-22C9-18 13-17 17-18C15-12 12-1 17 1C20 2 22 0 24 0'],
+  t: [19, 'C5-6 9-22 11-34C9-20 5 1 11 1C14 1 17 0 19 0', ['M3-22C8-23 14-23 19-24']],
+  u: [29, 'C4-5 6-14 8-19C6-10 4 1 10 1C16 1 19-10 21-19C19-10 17 1 22 1C25 1 27 0 29 0'],
 };
-const MARKS = { 'İ': ['I', [[2, -2]]], 'Ğ': ['G', [[1, -2], [2, -1.500], [3, -2]]] };
-const PITCH = 6.7, SKY = { x: 48, y: 46 };
-function write(word) {
-  const dots = [];
-  [...word].forEach((ch, k) => {
-    const [base, extra] = MARKS[ch] ?? [ch, []];
-    [...FONT[base]].forEach((bit, j) => { if (bit === '1') dots.push([k * 6 + j % 5, Math.floor(j / 5)]); });
-    extra.forEach(([x, y]) => dots.push([k * 6 + x, y]));
-  });
-  return dots.map(([x, y]) => [SKY.x + x * PITCH, SKY.y + y * PITCH]);
+const KANA = {
+  'こ': ['M5-25C12-27 19-27 23-25C21-22 19-21 17-20', 'M4-9C5-1 16 1 26-3'],
+  'ん': ['M16-30C12-19 7-8 3 0C7-10 11-15 15-14C19-13 15-1 20 0C24 1 27-5 28-10'],
+  'に': ['M6-28C3-18 3-8 6 0C7-3 8-5 9-7', 'M14-23C18-24 22-24 26-23', 'M13-9C13-2 20-1 27-3'],
+  'ち': ['M4-23C11-23 18-24 25-26', 'M13-31C11-23 9-16 7-11C14-18 25-18 25-9C25-2 17 0 10 0'],
+  'は': ['M6-28C3-18 3-8 6 0C7-3 8-5 9-7', 'M13-21C18-21 23-22 28-23', 'M21-29C21-20 21-10 21-4C20 1 12 0 12-4C13-8 22-7 28-1'],
+};
+const WORDS = ['Yiğit', 'merhaba', 'hello', 'hola', 'bonjour', 'ciao', 'こんにちは'];
+const SLOT = 4; // seconds per word
+
+const shift = (d, x) => { let k = 0; return d.replace(/[MCl]|-?\d*\.?\d+/g, c => /[MCl]/.test(c) ? (k = c === 'l' ? -1e9 : 0, c) : k < 0 ? ` ${c}` : ` ${n(+c + (k++ % 2 ? 0 : x))}`); };
+function strokes(word) { // -> [path, how long it takes to write]
+  if (KANA[word[0]]) return [...word].flatMap((ch, i) => KANA[ch].map(d => [shift(d, i * 33), 26]));
+  let x = 0, line = '';
+  const later = [];
+  for (const ch of word) {
+    const [w, d, extra = []] = PEN[ch];
+    line += (line || d[0] === 'M' ? '' : 'M0 0') + shift(d, x);
+    extra.forEach(e => later.push([shift(e, x), e.includes('l') ? 6 : 14]));
+    x += w;
+  }
+  return [[line, word.length * 45], ...later];
 }
-const CAT = ['0100010000000', '0110110000001', '0111110000001', '0111111100010', '0011111111110', '0001111111100', '0001111111100', '0001010010100', '0001010010100']
-  .flatMap((row, y) => [...row].flatMap((c, x) => c === '1' ? [[SKY.x + 8 + x * 8, SKY.y - 10 + y * 8]] : []));
 
 function show(t) {
-  const acts = [write('YİĞİT'), write('MERHABA'), write(`${total} LIGHTS`), CAT];
-  const size = Math.max(...acts.map(a => a.length));
-  // Everyone needs a place in every act; spare drones double up behind another one.
-  const cast = acts.map(a => {
-    const all = Array.from({ length: size }, (_, i) => a[Math.floor(i * a.length / size)]);
-    return all.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const all = WORDS.length * SLOT, pct = s => `${+(s / all * 100).toFixed(2)}%`;
+  let css = '', body = '';
+  WORDS.forEach((word, w) => {
+    const parts = strokes(word), sum = parts.reduce((s, p) => s + p[1], 0), begin = w * SLOT + 0.15;
+    let at = begin;
+    const lines = parts.map(([d, cost], k) => {
+      const end = at + cost / sum * 2, id = `p${w}_${k}`;
+      css += `@keyframes ${id}{0%,${pct(at)}{stroke-dashoffset:100;opacity:0}${pct(at + 0.02)}{stroke-dashoffset:99.5;opacity:1}${pct(end)},100%{stroke-dashoffset:0;opacity:1}}`;
+      at = end;
+      return `<path pathLength="100" style="animation-name:${id}" d="${d.trim()}"/>`;
+    }).join('');
+    css += `@keyframes w${w}{0%,${pct(begin + 3.3)}{opacity:1}${pct(begin + 3.75)},100%{opacity:0}}`;
+    body += `<g id="h${w}" class="word"${w ? ' opacity="0"' : ''} style="animation-name:w${w}">${lines}</g>`;
   });
-  const shape = t.night ? '<circle id="d" r="4.200" fill="url(#dg)"/>' : `<path id="d" fill="none" stroke="${t.ink}" stroke-width="1.500" stroke-linecap="round" d="M-3.200-.8Q-1.500-2.600 0 .6Q1.500-2.600 3.200-.8"/>`;
-  return { defs: shape, body: `<g class="show">${range(size, i => `<use href="#d" style="${cast.map((c, k) => `--${'abcd'[k]}:${n(c[i][0])}px,${n(c[i][1])}px`).join(';')};animation-delay:${n(rand(i) * 0.9 - 1)}s"/>`)}</g>` };
+  const T = 'translate(50 90) skewX(-9) scale(1.5)';
+  return {
+    css: `.word,.word path{animation-duration:${all}s;animation-iteration-count:infinite;animation-timing-function:linear}.word path{stroke-dasharray:100 200;animation-timing-function:cubic-bezier(.4,.1,.5,.95)}${css}`,
+    defs: `<linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" x2="190">${(t.night ? ['#ffd9a0', '#ff9ec4', '#a9b4ff', '#8fe9ff'] : ['#ffffff', '#fffaf0', '#ffffff', '#ffffff']).map((c, i) => `<stop offset="${n(i / 3)}" stop-color="${c}"/>`).join('')}</linearGradient><filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="${t.night ? 3.2 : 1.6}"/></filter>`,
+    body: `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="${T}" filter="url(#glow)" stroke="${t.night ? 'url(#ink)' : '#2f6ea3'}" stroke-width="${t.night ? 5 : 4}" opacity="${t.night ? 0.55 : 0.4}">${body.replace(/ id="h\d"/g, '')}</g><g transform="${T}" stroke="url(#ink)" stroke-width="3">${body}</g></g>`,
+  };
 }
 
 function moon() {
@@ -204,8 +235,6 @@ function months(t) {
 }
 
 const CSS = `text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.show use{transform:translate(var(--a));animation:show 32s cubic-bezier(.6,0,.2,1) infinite}
-@keyframes show{0%,20%{transform:translate(var(--a))}27%,46%{transform:translate(var(--b))}53%,73%{transform:translate(var(--c))}80%,93%{transform:translate(var(--d))}100%{transform:translate(var(--a))}}
 .on{animation:on .9s steps(4) both}@keyframes on{from{opacity:0}}
 .tw{animation:tw 7s ease-in-out infinite}@keyframes tw{0%,72%,100%{opacity:1}82%{opacity:.15}}
 .star{opacity:0;animation:star 13s linear 4s infinite}@keyframes star{0%{opacity:0;transform:translate(520px,30px)}1%{opacity:1}6%,100%{opacity:0;transform:translate(760px,120px)}}
@@ -233,10 +262,9 @@ function draw(name) {
   const t = THEMES[name], s = show(t), w = water(t), wet = kind !== 'clear';
   const place = weather ? `Istanbul now: ${weather.temp}°C, ${LABEL[kind]}` : 'Istanbul';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Istanbul drawn from ${total} contributions. ${place}.">
-<style>${CSS}</style>
+<style>${s.css}${CSS}</style>
 <defs><linearGradient id="k" x2="0" y2="1">${t.sky.map((c, i) => `<stop offset="${[0, 0.45, 0.78, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
 <linearGradient id="w" x2="0" y2="1"><stop stop-color="${t.water[0]}"/><stop offset="1" stop-color="${t.water[1]}"/></linearGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="14"/></clipPath>
-<radialGradient id="dg"><stop stop-color="#fff"/><stop offset=".38" stop-color="#bfeaff"/><stop offset=".5" stop-color="#5cc8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5cc8ff" stop-opacity="0"/></radialGradient>
 <radialGradient id="mg"><stop offset=".35" stop-color="#ffeec2" stop-opacity=".22"/><stop offset="1" stop-color="#ffeec2" stop-opacity="0"/></radialGradient><linearGradient id="sg"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="bm"><stop stop-color="#ffe9a8" stop-opacity=".38"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
 <linearGradient id="fg" x2="0" y2="1"><stop stop-color="#e8ebf5" stop-opacity="0"/><stop offset=".5" stop-color="#e8ebf5" stop-opacity=".42"/><stop offset="1" stop-color="#e8ebf5" stop-opacity="0"/></linearGradient>
 ${s.defs}${w.defs}</defs>
@@ -247,7 +275,7 @@ ${skyline(t)}${t.night && !['rain', 'storm'].includes(kind) ? fireworks() : ''}
 <g id="city">${city(t)}</g>${cat(t)}${s.body}
 <rect y="${QUAY}" width="${W}" height="${SHORE - QUAY}" fill="${t.quay}"/>${months(t)}
 ${maiden(t)}${ferry(t)}${fall(t)}
-<text x="46" y="21" font-size="11.5" fill="${t.sub}">${place}</text></g></svg>
+<text x="966" y="23" text-anchor="end" font-size="11.5" fill="${t.sub}">${total} lights on. ${place}</text></g></svg>
 `;
   return svg.replace(/(\.\d*?[1-9])0+(?=[^\d.])/g, '$1');
 }

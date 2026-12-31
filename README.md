@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="city/night.svg">
-  <img alt="Istanbul at the water's edge. Every lit window is one of my GitHub contributions from the past year, and drones write Yiğit and Merhaba in the sky" src="city/day.svg" width="100%">
+  <img alt="Istanbul at the water's edge. Every lit window is one of my GitHub contributions from the past year, and the sky says hello in six languages" src="city/day.svg" width="100%">
 </picture>
 
 # Yiğit Mehmet Altundere
@@ -13,7 +13,7 @@ This is Istanbul, built from my last year on GitHub:
 - **Fireworks:** they go up over my three busiest days, but only in dark mode and never in the rain.
 - **The cat:** it sleeps on my busiest week.
 - **Moon and weather:** the real ones over Istanbul, checked twice a day.
-- **The sky writers:** drones in dark mode, seagulls in light mode. Switch your theme and see.
+- **The handwriting:** the sky says hello in six languages. Switch your theme and night turns to day.
 
 It's one [dependency-free script](city/build.mjs) and an SVG.
 
