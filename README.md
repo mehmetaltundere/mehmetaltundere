@@ -16,12 +16,13 @@ Third-year Computer Engineering student at Trakya University, focused on backend
 
 | Project | What it is | Built with |
 |---|---|---|
+| Sellora 🔒 | Order, stock and profit panel for marketplace sellers | Flutter, Firebase, Node.js |
+| Periplus 🔒 | Backend of a map-based app, built in a team of two | Node.js, PostgreSQL/PostGIS, Supabase, Docker |
+| Atölye 🔒 | Local tool that runs AI coding agents as a team, with tests on three operating systems | Node.js, GitHub Actions |
 | [adrian_rpg](https://github.com/mehmetaltundere/adrian_rpg) | Text-based strategy RPG, built in a team of three | Flutter, Dart |
-| [FilmTrakPro](https://github.com/mehmetaltundere/FilmTrakPro) | Desktop movie tracker using the OMDb API | Python, SQLite |
-| [C-Term](https://github.com/mehmetaltundere/C-Term) | Modular command-line shell | C |
-| [GSM-Subscriber-Tracking](https://github.com/mehmetaltundere/GSM-Subscriber-Tracking) | Subscriber management and reporting console app | C |
+| [coursework](https://github.com/mehmetaltundere/coursework) | University programming projects | C, Python |
 
-My larger projects are in private repositories.
+🔒 Private repository.
 
 ## Contact
 
