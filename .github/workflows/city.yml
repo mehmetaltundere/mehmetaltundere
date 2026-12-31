@@ -25,5 +25,5 @@ jobs:
           git diff --quiet -- city && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Redraw the city" -- city/dark.svg city/light.svg
+          git commit -m "Redraw the city" -- city/night.svg city/day.svg
           git push

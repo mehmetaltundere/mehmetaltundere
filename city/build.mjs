@@ -252,5 +252,6 @@ ${maiden(t)}${ferry(t)}${fall(t)}
   return svg.replace(/(\.\d*?[1-9])0+(?=[^\d.])/g, '$1');
 }
 
-for (const name of Object.keys(THEMES)) await writeFile(new URL(`./${name}.svg`, import.meta.url), draw(name));
+await writeFile(new URL('./night.svg', import.meta.url), draw('dark'));
+await writeFile(new URL('./day.svg', import.meta.url), draw('light'));
 console.log(`${total} windows, ${weeks.filter(w => w.count).length} buildings, weather: ${kind}`);

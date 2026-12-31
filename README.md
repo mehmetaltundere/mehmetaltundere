@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="city/dark.svg">
-  <img alt="Istanbul at the water's edge. Every lit window is one of my GitHub contributions from the past year, and drones write Yiğit and Merhaba in the sky" src="city/light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="city/night.svg">
+  <img alt="Istanbul at the water's edge. Every lit window is one of my GitHub contributions from the past year, and drones write Yiğit and Merhaba in the sky" src="city/day.svg" width="100%">
 </picture>
 
 # Yiğit Mehmet Altundere
