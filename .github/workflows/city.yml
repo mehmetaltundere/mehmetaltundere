@@ -1,0 +1,29 @@
+name: Redraw the city
+
+on:
+  schedule:
+    - cron: '17 21 * * *' # a little after midnight in Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node city/build.mjs "$GITHUB_REPOSITORY_OWNER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the new skyline if anything changed
+        run: |
+          git diff --quiet -- city && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the city" -- city/dark.svg city/light.svg
+          git push
